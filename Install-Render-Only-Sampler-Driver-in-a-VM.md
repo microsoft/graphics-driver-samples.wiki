@@ -9,6 +9,7 @@ a render only device.  Here are the steps you need to follow to modify the ACIP 
   DefinitionBlock("DSDT.AM", "DSDT", 0x02, "MSFTVM", "MSFTVM02", 0x00000003)
   6. Modify DSDT.ASL to add the description of the ROSD device within the _SB_ scope  
 
+```
 Scope(\_SB_)  
 {  
   Device(ROSD)  
@@ -26,6 +27,7 @@ Scope(\_SB_)
     }) 
   }  
 }  
+```
 NOTES:  
   0x22, 0x04, 0x00 adds an interrupt resource. 1st byte (0x22) is type of resource.  
   0x79, 0x00 indicates end of "Current Resource" _CRS table.  
