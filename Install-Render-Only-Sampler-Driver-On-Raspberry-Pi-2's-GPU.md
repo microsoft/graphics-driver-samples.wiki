@@ -1,4 +1,4 @@
-General information for Pi: (URLs are case-sensitive)
+General information for Pi: (URLs are case-sensitive)  
 1. Build installation: http://ms-iot.github.io/content/en-US/win10/SetupRPI.htm  
 2. Windbg setup: http://ms-iot.github.io/content/en-US/win10/Windbg.htm  
 3. Using Power shell to operate Pi remotely: http://ms-iot.github.io/content/en-US/win10/samples/PowerShell.htm  
