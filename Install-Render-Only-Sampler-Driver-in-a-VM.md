@@ -28,8 +28,8 @@ Scope(\_SB_)
     }
   }
 }
-```
 NOTES:
+```
   0x22, 0x04, 0x00 adds an interrupt resource. 1st byte (0x22) is type of resource.
   0x79, 0x00 indicates end of "Current Resource" _CRS table.
   Reference: http://www.baldwin.cx/~phoenix/reference/docs/acpi_impguide.pdf
