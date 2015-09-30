@@ -6,11 +6,13 @@ General information for Pi: (URLs are case-sensitive)
 ***
 
 Installation of Ros driver  
-1. Copy the driver package (ros.inf, RosKmd.sys, RosUmd.dll) over to the pie.  
-2. bcdedit.exe /set testsigning on  
-3. shutdown.exe /r /t 0  
-4. reg.exe add HKLM\SOFTWARE\Microsoft\XAML /v ForceWARP /t REG_DWORD /d 1  
-5. devcon.exe install ros.inf ACPI\BCM2850  
+1. bcdedit.exe /set testsigning on  
+2. shutdown.exe /r /t 0  
+3. reg.exe add HKLM\SOFTWARE\Microsoft\XAML /v ForceWARP /t REG_DWORD /d 1  
+4. Copy the driver package (ros.inf, RosKmd.sys, RosUmd.dll) over to the pie.  
+5. devcon.exe dp_add ros.inf
+6. devcon.exe update ros.inf ACPI\BCM2850  
+7. shutdown.exe /r /t 0
 
 ***
 
