@@ -11,7 +11,7 @@ a render only device.  Here are the steps you need to follow to modify the ACIP 
 ```
   DefinitionBlock("DSDT.AM", "DSDT", 0x02, "MSFTVM", "MSFTVM02", 0x00000003)  
 ```
-  6. Modify DSDT.ASL to add the description of the ROSD device within the _SB_ scope  
+6. Modify DSDT.ASL to add the description of the ROSD device within the _SB_ scope  
 ```
 Scope(\_SB_)
 {
