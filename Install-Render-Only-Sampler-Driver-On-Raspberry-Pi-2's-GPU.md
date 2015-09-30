@@ -3,8 +3,9 @@ General information for Pi: (URLs are case-sensitive)
 2. Windbg setup: http://ms-iot.github.io/content/en-US/win10/Windbg.htm  
 3. Using Power shell to operate Pi remotely: http://ms-iot.github.io/content/en-US/win10/samples/PowerShell.htm  
 
-Installation of Ros driver
+***
 
+Installation of Ros driver
 1. Copy the driver package (ros.inf, RosKmd.sys, RosUmd.dll) over to the pie.
 2. bcdedit.exe /set testsigning on
 3. shutdown.exe /r /t
