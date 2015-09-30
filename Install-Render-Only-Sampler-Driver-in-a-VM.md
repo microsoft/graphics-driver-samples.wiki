@@ -13,7 +13,7 @@ a render only device.  Here are the steps you need to follow to modify the ACIP 
 `{`  
   `Device(ROSD)`  
 `  {`  
-    `Name(_CID, "RenderOnlySample")`  
+`    Name(_CID, "RenderOnlySample")`  
     `Name(_HID, "RenderOnlySample")`  
     `Name(_UID, 0x0)`  
     `Name(_CRS, Buffer(0x5)`  
