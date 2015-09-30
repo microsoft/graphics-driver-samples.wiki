@@ -36,8 +36,10 @@ NOTES:
 7. Compile the modified DSDT.ASL to generate DSDT.AML by running:  
 `asl.exe DSDT.ASL`  
 8. Load the modified DSDT.AML into the registry for use in next boot by running:  
-`asl /loadtable -v DSDT.AML`  
-  
+`asl /loadtable -v DSDT.AML`
+
+***
+
 To install the driver:
 1. Copy ros.inf, roskmd.sys and rosumd.dll into a folder  
 2. In the folder with the driver files run:  
