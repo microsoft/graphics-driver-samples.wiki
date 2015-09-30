@@ -1,5 +1,4 @@
 
-***
 To run the sample within a VM, you will need to modify the ACPI information of the VM to report the existence of
 a render only device.  Here are the steps you need to follow to modify the ACIP information:  
   1. launch an administrator prompt within the VM
@@ -9,6 +8,8 @@ a render only device.  Here are the steps you need to follow to modify the ACIP 
   5. Modify the definition block in the DSDT.ASL bumping up version of the DSDT  
   DefinitionBlock("DSDT.AM", "DSDT", 0x02, "MSFTVM", "MSFTVM02", 0x00000003)
   6. Modify DSDT.ASL to add the description of the ROSD device within the _SB_ scope  
+
+***
 
 Scope(\_SB_)
 {
