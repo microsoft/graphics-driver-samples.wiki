@@ -14,18 +14,18 @@ Scope(\_SB_)
   Device(ROSD)  
   {  
     Name(_CID, "RenderOnlySample")  
-    `Name(_HID, "RenderOnlySample")`  
-    `Name(_UID, 0x0)`  
-    `Name(_CRS, Buffer(0x5)`  
-    `{`  
-      `0x22,   // IRQ descriptor`  
-      `0x04,   // Low part of IRQ mask, IRQ 2`  
-      `0x00,   // High part of IRQ mask`  
-      `0x79,   // End tag`  
-      `0x00`  
-    `})`  
-   `}`  
- `}`  
+    Name(_HID, "RenderOnlySample")
+    Name(_UID, 0x0)
+    Name(_CRS, Buffer(0x5)
+    {
+      0x22,   // IRQ descriptor
+      0x04,   // Low part of IRQ mask, IRQ 2
+      0x00,   // High part of IRQ mask
+      0x79,   // End tag
+      0x00  
+    }) 
+  }
+}  
 NOTES:  
   0x22, 0x04, 0x00 adds an interrupt resource. 1st byte (0x22) is type of resource.  
   0x79, 0x00 indicates end of "Current Resource" _CRS table.  
