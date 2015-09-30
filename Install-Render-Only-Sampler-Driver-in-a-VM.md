@@ -3,9 +3,7 @@ To run the sample within a VM, you will need to modify the ACPI information of t
 a render only device.  Here are the steps you need to follow to modify the ACIP information:  
 1. launch an administrator prompt within the VM
 2. turn on test signing by running:
-```
- bcdeit -set testsigning on
-```
+`bcdeit -set testsigning on`
 3. get a copy of the asl.exe tool from WDK\Tools\x64\ACPIVerify
 4. Use asl.exe to get a copy of the DSDT.ASL source (this the ACPI file used to report devices) by running:
 ```
