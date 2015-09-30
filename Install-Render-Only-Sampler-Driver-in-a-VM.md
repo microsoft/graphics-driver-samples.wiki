@@ -33,7 +33,7 @@ NOTES:
   0x79, 0x00 indicates end of "Current Resource" _CRS table.
   Reference: http://www.baldwin.cx/~phoenix/reference/docs/acpi_impguide.pdf  
 ```
-  hELLO
+  
 7. Compile the modified DSDT.ASL to generate DSDT.AML by running:  
 `asl.exe DSDT.ASL`  
 8. Load the modified DSDT.AML into the registry for use in next boot by running:  
