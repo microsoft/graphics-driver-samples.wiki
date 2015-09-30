@@ -40,7 +40,7 @@ NOTES:
 
 ***
 
-To install the driver:
+To install the driver:  
 1. Copy ros.inf, roskmd.sys and rosumd.dll into a folder  
 2. In the folder with the driver files run:  
 `devcon.exe install ros.inf ACPI\RENDERONLYSAMPLE`  
