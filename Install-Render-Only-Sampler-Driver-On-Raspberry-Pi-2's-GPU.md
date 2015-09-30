@@ -5,12 +5,14 @@ General information for Pi: (URLs are case-sensitive)
 
 ***
 
-Installation of Ros driver
-1. Copy the driver package (ros.inf, RosKmd.sys, RosUmd.dll) over to the pie.
-2. bcdedit.exe /set testsigning on
-3. shutdown.exe /r /t
-4. reg.exe add HKLM\SOFTWARE\Microsoft\XAML /v ForceWARP /t REG_DWORD /d 1
-5. devcon.exe install ros.inf ACPI\BCM2850
+Installation of Ros driver  
+1. Copy the driver package (ros.inf, RosKmd.sys, RosUmd.dll) over to the pie.  
+2. bcdedit.exe /set testsigning on  
+3. shutdown.exe /r /t  
+4. reg.exe add HKLM\SOFTWARE\Microsoft\XAML /v ForceWARP /t REG_DWORD /d 1  
+5. devcon.exe install ros.inf ACPI\BCM2850  
+
+***
 
 Running the test
 Console tests run OK with one caveat, please either use .\rostest.exe or full path.
