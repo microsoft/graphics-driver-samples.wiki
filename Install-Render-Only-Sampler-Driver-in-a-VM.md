@@ -1,19 +1,17 @@
 
 To run the sample within a VM, you will need to modify the ACPI information of the VM to report the existence of
 a render only device.  Here are the steps you need to follow to modify the ACIP information:  
-1. launch an administrator prompt within the VM
-2. turn on test signing by running:
-`bcdeit -set testsigning on`
-3. get a copy of the asl.exe tool from WDK\Tools\x64\ACPIVerify
-4. Use asl.exe to get a copy of the DSDT.ASL source (this the ACPI file used to report devices) by running:
+1. launch an administrator prompt within the VM  
+2. turn on test signing by running:  
+`bcdeit -set testsigning on`  
+3. get a copy of the asl.exe tool from WDK\Tools\x64\ACPIVerify  
+4. Use asl.exe to get a copy of the DSDT.ASL source (this the ACPI file used to report devices) by running:  
+`asl.exe /tab=DSDT`
+  5. Modify the definition block in the DSDT.ASL bumping up version of the DSDT  
 ```
-asl.exe /tab=DSDT
+  DefinitionBlock("DSDT.AM", "DSDT", 0x02, "MSFTVM", "MSFTVM02", 0x00000003)  
 ```
-  5. Modify the definition block in the DSDT.ASL bumping up version of the DSDT
-```
-  DefinitionBlock("DSDT.AM", "DSDT", 0x02, "MSFTVM", "MSFTVM02", 0x00000003)
-```
-  6. Modify DSDT.ASL to add the description of the ROSD device within the _SB_ scope
+  6. Modify DSDT.ASL to add the description of the ROSD device within the _SB_ scope  
 ```
 Scope(\_SB_)
 {
