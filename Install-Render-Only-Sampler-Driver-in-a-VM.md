@@ -11,8 +11,8 @@ a render only device.  Here are the steps you need to follow to modify the ACIP 
 
 ```
 Scope(\_SB_)  
-{  
-  Device(ROSD)  
+{
+  Device(ROSD)
   {  
     Name(_CID, "RenderOnlySample")  
     Name(_HID, "RenderOnlySample")  
