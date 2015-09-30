@@ -10,9 +10,9 @@ Installation of Ros driver
 2. shutdown.exe /r /t 0  
 3. reg.exe add HKLM\SOFTWARE\Microsoft\XAML /v ForceWARP /t REG_DWORD /d 1  
 4. Copy the driver package (ros.inf, RosKmd.sys, RosUmd.dll) over to the pie.  
-5. devcon.exe dp_add ros.inf
+5. devcon.exe dp_add ros.inf  
 6. devcon.exe update ros.inf ACPI\BCM2850  
-7. shutdown.exe /r /t 0
+7. shutdown.exe /r /t 0  
 
 ***
 
