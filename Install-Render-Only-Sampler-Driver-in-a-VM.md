@@ -1,6 +1,4 @@
-
-To run the sample within a VM, you will need to modify the ACPI information of the VM to report the existence of
-a render only device.  Here are the steps you need to follow to modify the ACIP information:  
+Before installing the Render Only Sample driver you will need to modify the ACPI information of the VM to report the existence of a render only device.  Here are the steps you need to follow to modify the ACIP information:  
 1. launch an administrator prompt within the VM  
 2. turn on test signing by running:  
 `bcdeit -set testsigning on`  
