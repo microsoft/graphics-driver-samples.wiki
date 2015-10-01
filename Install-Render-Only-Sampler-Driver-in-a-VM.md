@@ -41,8 +41,10 @@ Scope(\_SB_)
 ***
 
 To install the driver:  
-1. Copy ros.inf, roskmd.sys and rosumd.dll into a folder  
-2. In the folder with the driver files run:  
+1. Force the use of WARP by XAML by running:
+`reg.exe add HKLM\SOFTWARE\Microsoft\XAML /v ForceWARP /t REG_DWORD /d 1`
+2. Copy ros.inf, roskmd.sys and rosumd.dll into a folder  
+3. In the folder with the driver files run:  
 `devcon.exe install ros.inf ACPI\RENDERONLYSAMPLE`  
 NOTE: You can find devcon.exe in WDK\Tools\x64
-
+NOTE: When connecting to VM do not use "Enhanced session"  
