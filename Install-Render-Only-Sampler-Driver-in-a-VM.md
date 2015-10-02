@@ -1,5 +1,5 @@
-Before installing the Render Only Sample driver you will need to modify the ACPI information of the VM to report the existence of a render only device.  Here are the steps you need to follow to modify the ACIP information:  
-1. Launch an administrator prompt within the VM  
+Before installing the Render Only Sample driver you will need to modify the ACPI information of the VM to report the existence of a render only device.  Here are the steps you need to follow to modify the ACPI information:  
+1. Launch an administrator command prompt within the VM  
 2. Turn on test signing by running:  
 `bcdedit -set testsigning on`  
 3. Get a copy of the asl.exe tool from WDK\Tools\x64\ACPIVerify  
