@@ -1,7 +1,7 @@
 Before installing the Render Only Sample driver you will need to modify the ACPI information of the VM to report the existence of a render only device.  Here are the steps you need to follow to modify the ACIP information:  
 1. Launch an administrator prompt within the VM  
 2. Turn on test signing by running:  
-`bcdeit -set testsigning on`  
+`bcdedit -set testsigning on`  
 3. Get a copy of the asl.exe tool from WDK\Tools\x64\ACPIVerify  
 4. Use asl.exe to get a copy of the DSDT.ASL source (this the ACPI file used to report devices) by running:  
 `asl.exe /tab=DSDT`  
@@ -26,6 +26,7 @@ Scope(\_SB_)
     }
   }
 }
+
   NOTES:  
   0x22, 0x04, 0x00 adds an interrupt resource. 1st byte (0x22) is type of resource.  
   0x79, 0x00 indicates end of "Current Resource" _CRS table.  
