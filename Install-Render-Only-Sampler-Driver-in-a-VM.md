@@ -23,7 +23,7 @@ Scope(\_SB_)
       0x00,   // High part of IRQ mask
       0x79,   // End tag
       0x00
-    }
+    })
     Method(PMCD)   // Power Management Component Data *** THIS IS JUST A SAMPLE ***
     {
       Name(RBUF, Package()
