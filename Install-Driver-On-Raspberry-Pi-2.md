@@ -5,6 +5,10 @@ General information for Pi: (URLs are case-sensitive)
 
 ***
 
+In order for the driver to work correctly, you must use the "Insider Preview" for Raspberry Pi 2.
+
+***
+
 Installation of Ros driver  
 1. bcdedit.exe /set testsigning on  
 2. shutdown.exe /r /t 0  
