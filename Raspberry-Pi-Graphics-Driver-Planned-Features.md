@@ -1,5 +1,7 @@
 This page outlines the planned features for the raspberry pi 2 graphics driver.
 
+There will be multiple planned releases of the driver.  The initial release will be release R0.  Release one will be release R1 and so on.  When planned features are expected to come in later releases, they will be documented.
+
 Functionality can be broken down into three primary areas which are covered below: graphics, display and power management.
 
 # Graphics 
@@ -33,12 +35,27 @@ We will not initially support occlusion queries.  In theory, we should be able t
 
 ### Render Target Formats
 
-We will support the following render target formats.
+The initial release will only support the following render targets.
 
 * R8G8B8A8_UNORM
+
+Subsequent releases will support the following render target formats.  _Can we eventually support all these formats?_
+
+* R32G32B32A32_FLOAT
+* R16G16B16A16_FLOAT
+* R32G32_FLOAT
 * R8G8B8A8_UNORM_SRGB
+* R16G16_FLOAT
+* R16G16_UNORM
+* R32_FLOAT
+* R8G8_UNORM
+* R8_UNORM
+* A8_UNORM
+* B5G6R5_UNORM
 * B8G8R8A8_UNORM
 * B8G8R8A8_UNORM_SRGB
+* B8G8R8X8_UNORM
+* B8G8R8X8_UNORM_SRGB
 
 ### Rendering Limits
 The following limits are defined as part of FL 9.3.  Research is needed to determine whether these limits can be supported.  In some cases, we may be able to raise the limits.
