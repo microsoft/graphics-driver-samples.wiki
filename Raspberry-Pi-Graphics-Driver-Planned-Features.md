@@ -10,8 +10,6 @@ The driver will be a full DX11 graphic drivers that supports a subset of feature
 
 Significant research is needed into what we can reasonably accomplish with the VC4.  When this research is done, we will be able to determine the shader model that we will implement and the limitations of its use.  The shader model will likely be 4_0_level_9_3)[vs_2_a/ps_2_x] with some set of limitations.
 
-## Render Targets
-
 ## Texturing
 
 Research is needed into supporting nonpowers-of-2 texture sizes.  We will likely impose the same conditions
@@ -32,6 +30,15 @@ The following limits are defined as part of FL 9.3.  Research is needed to deter
 We will initially only support one render target.  In theory, we should be able to support an arbitrary number of render targets via the replaying of rendering commands against the multiple targets.
 
 We will not initially support occlusion queries.  In theory, we should be able to support occlusion queries through complexity added to the shader complier.  This work needs to be researched.
+
+### Render Target Formats
+
+We will support the following render target formats.
+
+* R8G8B8A8_UNORM
+* R8G8B8A8_UNORM_SRGB
+* B8G8R8A8_UNORM
+* B8G8R8A8_UNORM_SRGB
 
 ### Rendering Limits
 The following limits are defined as part of FL 9.3.  Research is needed to determine whether these limits can be supported.  In some cases, we may be able to raise the limits.
@@ -74,6 +81,16 @@ The following features will not be supported:
 * unconditional nonpowers-of-2
 
 # Display
+
+## Displayable Formats
+
+We will support the following displayable surface formats.
+
+* R8G8B8A8_UNORM
+* R8G8B8A8_UNORM_SRGB (_can this be supported?_)
+* B8G8R8A8_UNORM (_can this be supported?_)
+* B8G8R8A8_UNORM_SRGB (_can this be supported?_)
+
 
 # Power Management
 
