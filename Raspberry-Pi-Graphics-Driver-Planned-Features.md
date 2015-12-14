@@ -14,8 +14,14 @@ Significant research is needed into what we can reasonably accomplish with the V
 
 ## Texturing
 
-Research is needed into supporting nonpowers-of-2 texture sizes.  We will likely impose the same conditions
-imposed by FL9.3 that only one level of mip-map is supported and wrap sampler modes can not be used.
+Research is needed in supporting nonpowers-of-2 texture sizes.  We will likely impose the same conditions
+imposed by FL9.3, that only one level of mip-map is supported and wrap sampler modes can not be used.
+
+We need to research what sample methods we can support.  Point sampling will be supported for all supported texture formats.  We need to research what other shader sampling methods will be supported for the various formats.
+
+Mip-mapping will be supported for all texture formats.  (_Can we?)
+
+(_What is auto mip-map and what formats can we support?_)
 
 ### Texturing Formats
 
@@ -99,19 +105,14 @@ We will not initially support occlusion queries.  In theory, we should be able t
 
 ### Render Target Formats
 
-The initial release will only support the following render targets.
+The initial release will only support the following blend-able render targets.
 
 * R8G8B8A8_UNORM
 
-Subsequent releases will support the following render target formats.  _Can we eventually support all these formats?_
+Subsequent releases will support the following blend-able render target formats.  _Can we eventually support all these formats?_
 
-* R32G32B32A32_FLOAT
 * R16G16B16A16_FLOAT
-* R32G32_FLOAT
-* R8G8B8A8_UNORM_SRGB
-* R16G16_FLOAT
-* R16G16_UNORM
-* R32_FLOAT
+* R8G8B8A8_UNORM_SRGB (_is it reasonable to support blend-able SRGB?_)
 * R8G8_UNORM
 * R8_UNORM
 * A8_UNORM
@@ -120,6 +121,21 @@ Subsequent releases will support the following render target formats.  _Can we e
 * B8G8R8A8_UNORM_SRGB
 * B8G8R8X8_UNORM
 * B8G8R8X8_UNORM_SRGB
+
+Subsequent releases will support the following non-blend-able render target formats.  _Can we eventually support all these formats?_
+
+* R32G32B32A32_FLOAT
+* R32G32_FLOAT
+* R16G16_FLOAT
+* R16G16_UNORM
+* R32_FLOAT
+
+### Depth Stencil Targets
+
+The following formats will be supported for depth/stencil targets.
+
+* D24_UNORM_S8_UINT
+* D16_UNORM
 
 ### Rendering Limits
 The following limits are defined as part of FL 9.3.  Research is needed to determine whether these limits can be supported.  In some cases, we may be able to raise the limits.
