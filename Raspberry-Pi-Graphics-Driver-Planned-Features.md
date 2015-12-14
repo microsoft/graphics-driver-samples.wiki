@@ -17,12 +17,12 @@ Significant research is needed into what we can reasonably accomplish with the V
 ### Texturing Limits
 The following limits are defined as part of FL 9.3.  Research is needed to determine whether these limits can be supported.  In some cases we may be able to raise limits.
 
-Max Texture Dimension: 4096
-Max Cubemap Dimension: 4096
-Max Volume Extent: 256
-Max Texture Repeat: 8192
-Max Anisotropy: 16
-Nonpowers-of-2 conditionally: yes
+* Max Texture Dimension: 4096
+* Max Cubemap Dimension: 4096
+* Max Volume Extent: 256
+* Max Texture Repeat: 8192
+* Max Anisotropy: 16
+* Nonpowers-of-2 conditionally: yes
 
 ## Rendering
 
@@ -33,16 +33,16 @@ We will not initially support occlusion queries.  In theory, we should be able t
 ### Rendering Limits
 The following limits are defined as part of FL 9.3.  Research is needed to determine whether these limits can be supported.  In some cases, we may be able to raise the limits.
 
-Max Primitive Count: 1048575
-Max Vertex Index: 1048575
-Max Input Slots: 16
-Simultaneous Render Targets: 4 (only one render target supported in initial release)
-Occlusion Queries: yes (not to be supported in the initial release)
-Separate Alpha Blend: yes (_what is this?_)
-Mirror Once: yes (_what is this?_)
-Overlapping Vertes Elements: yes (_what is this?_)
-Independent Write Masks: yes (_what is this?_)
-Instancing: yes (_what is this?_)
+* Max Primitive Count: 1048575
+* Max Vertex Index: 1048575
+* Max Input Slots: 16
+* Simultaneous Render Targets: 4 (only one render target supported in initial release)
+* Occlusion Queries: yes (not to be supported in the initial release)
+* Separate Alpha Blend: yes (_what is this?_)
+* Mirror Once: yes (_what is this?_)
+* Overlapping Vertes Elements: yes (_what is this?_)
+* Independent Write Masks: yes (_what is this?_)
+* Instancing: yes (_what is this?_)
 
 ## Features Not Supported
 
