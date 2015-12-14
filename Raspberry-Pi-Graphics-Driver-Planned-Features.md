@@ -12,6 +12,32 @@ The driver will be a full DX11 graphic drivers that supports a subset of feature
 
 Significant research is needed into what we can reasonably accomplish with the VC4.  When this research is done, we will be able to determine the shader model that we will implement and the limitations of its use.  The shader model will likely be 4_0_level_9_3)[vs_2_a/ps_2_x] with some set of limitations.
 
+_What limitations are there in floating point?_
+
+## Vertex Buffer
+
+The following formats are supported as vertex buffers.
+
+* R32G32B32A32_FLOAT
+* R32G32B32_FLOAT
+* R16G16B16A16_FLOAT
+* R16G16B16A16_SNORM
+* R16G16B16A16_SINT
+* R32G32_FLOAT
+* R8G8B8A8_UNORM
+* R8G8B8A8_UINT
+* R16G16_FLOAT
+* R16G16_SNORM
+* R16G16_SINT
+* R32_FLOAT
+
+## Index Buffer
+
+The following formats are supported as index buffers.
+
+* R32_UINT
+* R16_UINT
+
 ## Texturing
 
 Research is needed in supporting nonpowers-of-2 texture sizes.  We will likely impose the same conditions
