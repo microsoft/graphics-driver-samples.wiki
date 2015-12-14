@@ -14,6 +14,9 @@ Significant research is needed into what we can reasonably accomplish with the V
 
 ## Texturing
 
+Research is needed into supporting nonpowers-of-2 texture sizes.  We will likely impose the same conditions
+imposed by FL9.3 that only one level of mip-map is supported and wrap sampler modes can not be used.
+
 ### Texturing Limits
 The following limits are defined as part of FL 9.3.  Research is needed to determine whether these limits can be supported.  In some cases we may be able to raise limits.
 
