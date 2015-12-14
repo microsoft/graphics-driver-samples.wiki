@@ -12,7 +12,8 @@ The driver will be a full DX11 graphic drivers that supports a subset of feature
 
 Significant research is needed into what we can reasonably accomplish with the VC4.  When this research is done, we will be able to determine the shader model that we will implement and the limitations of its use.  The shader model will likely be 4_0_level_9_3)[vs_2_a/ps_2_x] with some set of limitations.
 
-_What limitations are there in floating point?_
+(_What limitations are there in floating point support?_)
+(_What float formats can we support?_)
 
 ## Vertex Buffer
 
