@@ -8,11 +8,43 @@ The driver will be a full DX11 graphic drivers that supports a subset of feature
 
 ## Shader Model
 
+Significant research is needed into what we can reasonably accomplish with the VC4.  When this research is done, we will be able to determine the shader model that we will implement and the limitations of its use.  The shader model will likely be 4_0_level_9_3)[vs_2_a/ps_2_x] with some set of limitations.
+
 ## Render Targets
 
 ## Texturing
 
-## Not Supported
+### Texturing Limits
+The following limits are defined as part of FL 9.3.  Research is needed to determine whether these limits can be supported.  In some cases we may be able to raise limits.
+
+Max Texture Dimension: 4096
+Max Cubemap Dimension: 4096
+Max Volume Extent: 256
+Max Texture Repeat: 8192
+Max Anisotropy: 16
+Nonpowers-of-2 conditionally: yes
+
+## Rendering
+
+We will initially only support one render target.  In theory, we should be able to support an arbitrary number of render targets via the replaying of rendering commands against the multiple targets.
+
+We will not initially support occlusion queries.  In theory, we should be able to support occlusion queries through complexity added to the shader complier.  This work needs to be researched.
+
+### Rendering Limits
+The following limits are defined as part of FL 9.3.  Research is needed to determine whether these limits can be supported.  In some cases, we may be able to raise the limits.
+
+Max Primitive Count: 1048575
+Max Vertex Index: 1048575
+Max Input Slots: 16
+Simultaneous Render Targets: 4 (only one render target supported in initial release)
+Occlusion Queries: yes (not to be supported in the initial release)
+Separate Alpha Blend: yes (_what is this?_)
+Mirror Once: yes (_what is this?_)
+Overlapping Vertes Elements: yes (_what is this?_)
+Independent Write Masks: yes (_what is this?_)
+Instancing: yes (_what is this?_)
+
+## Features Not Supported
 
 The following features will not be supported:
 * tiled resources
