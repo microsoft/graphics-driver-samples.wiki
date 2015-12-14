@@ -101,9 +101,12 @@ The following features will not be supported:
 
 ## Displayable Formats
 
-We will support the following displayable surface formats.
+The initial release will support the following displayable surface formats.
 
 * R8G8B8A8_UNORM
+
+Subsequent releases will support the following displayable surface formats.  (_Can we support these formats?_)(_Would some of these formats require an in memory conversion?_)
+
 * R8G8B8A8_UNORM_SRGB (_can this be supported?_)
 * B8G8R8A8_UNORM (_can this be supported?_)
 * B8G8R8A8_UNORM_SRGB (_can this be supported?_)
