@@ -17,6 +17,70 @@ Significant research is needed into what we can reasonably accomplish with the V
 Research is needed into supporting nonpowers-of-2 texture sizes.  We will likely impose the same conditions
 imposed by FL9.3 that only one level of mip-map is supported and wrap sampler modes can not be used.
 
+### Texturing Formats
+
+The following surface formats will be supported for 2D texturing
+
+* D24_UNORM_S8_UINT
+* R8G8_UNORM
+* R8G8_SNORM
+* D16_UNORM
+
+The following surface formats will be supported for 2D, 3D and cube texturing
+
+* R32G32B32A32_FLOAT
+* R16G16B16A16_FLOAT
+* R16G16B16A16_UNORM
+* R32G32_FLOAT
+* R8G8B8A8_UNORM
+* R8G8B8A8_UNORM_SRGB
+* R8G8B8A8_SNORM
+* R16G16_FLOAT
+* R16G16_UNORM
+* R16G16_SNORM
+* R32_FLOAT
+* R16_UNORM
+* R8_UNORM
+* A8_UNORM
+* B5G6R5_UNORM
+* B5G6R5A1_UNORM
+* B8G8R8A8_UNORM
+* B8G8R8A8_UNORM_SRGB
+* B8G8R8X8_UNORM
+* B8G8R8X8_UNORM_SRGB
+* B4G4R4A4_UNORM
+
+The following compressed texture formats will be supported for 2D and cube texturing.
+
+* BC1_UNORM
+* BC1_UNORM_SRGB
+* BC2_UNORM
+* BC2_UNORM_SRGB
+* BC3_UNORM
+* BC3_UNORM_SRGB
+
+The following video formats will be supported for 2D texturing.
+
+* 420_OPAQUE
+
+The following video formats may be supported for 2D texturing.  (_We need to research what video formats we should support_)
+
+* AYUV
+* Y410
+* Y416
+* NV12
+* P010
+* P010
+* P016
+* YUY2
+* Y210
+* Y216
+* NV11
+* AI44
+* IA44
+* P8
+* A8P8
+
 ### Texturing Limits
 The following limits are defined as part of FL 9.3.  Research is needed to determine whether these limits can be supported.  In some cases we may be able to raise limits.
 
