@@ -58,18 +58,18 @@ The following surface formats will be supported for 2D, 3D and cube texturing.
 * R8G8B8A8_UNORM (_RGBA8888 Table 18 Num 0_)
 * R16_UNORM (_S16F Table 18 Num 9_)
 * R8_UNORM (_S8 Table 18 Num 10_)
-* A8_UNORM
-* B5G6R5_UNORM
-* B5G6R5A1_UNORM
-* B8G8R8A8_UNORM
-* B8G8R8A8_UNORM_SRGB
-* B8G8R8X8_UNORM
-* B8G8R8X8_UNORM_SRGB
-* B4G4R4A4_UNORM
+* A8_UNORM (_S8 Table 18 Num 10_)
+* B5G6R5_UNORM (_RGB565 Table 18 Num 4_)
+* B5G5R5A1_UNORM (_RGB5551 Table 18 Num 3_)
+* B8G8R8A8_UNORM (_RGBA888 shader will need to swizzle_)
+* B8G8R8X8_UNORM (_RGBA888 shader will need to swizzle_)
+* B4G4R4A4_UNORM (_RGBA4444 Table 18 Num 2_)
 
 The following surface formats may be supported but will require conversion to use.
 * R8G8B8A8_UNORM_SRGB
 * R8G8B8A8_SNORM
+* B8G8R8A8_UNORM_SRGB
+* B8G8R8X8_UNORM_SRGB
 
 The following surface formats will not be supported.
 
