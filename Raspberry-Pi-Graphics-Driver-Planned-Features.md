@@ -71,6 +71,21 @@ The following surface formats may be supported but will require conversion to us
 * B8G8R8A8_UNORM_SRGB
 * B8G8R8X8_UNORM_SRGB
 
+The following surface formats will be supported for 2D texturing
+
+* R8G8_UNORM (_LUMALPHA with shader performing swizzle_)
+* R8G8_SNORM (_LUMALPHA with shader performing conversion_)
+* D16_UNORM (_S16F Table 18 Num 9_)
+
+The following compressed texture formats will be supported but will require decompressing and conversion as appropriate.  This support will not be available in initial release.
+
+* BC1_UNORM
+* BC1_UNORM_SRGB
+* BC2_UNORM
+* BC2_UNORM_SRGB
+* BC3_UNORM
+* BC3_UNORM_SRGB
+
 The following surface formats will not be supported.
 
 * R32G32B32A32_FLOAT
@@ -80,29 +95,15 @@ The following surface formats will not be supported.
 * R16G16_UNORM
 * R16G16_SNORM
 * R32_FLOAT
-
-The following surface formats will be supported for 2D texturing
-
 * D24_UNORM_S8_UINT
-* R8G8_UNORM
-* R8G8_SNORM
-* D16_UNORM
-
-The following compressed texture formats will be supported for 2D and cube texturing.
-
-* BC1_UNORM
-* BC1_UNORM_SRGB
-* BC2_UNORM
-* BC2_UNORM_SRGB
-* BC3_UNORM
-* BC3_UNORM_SRGB
 
 The following video formats will be supported for 2D texturing.
 
-* 420_OPAQUE
+* YUY2
 
-The following video formats may be supported for 2D texturing.  (_We need to research what video formats we should support_)
+The following video formats will not be supported.
 
+* 420_OPAQUE (_should we support with conversion?_)
 * AYUV
 * Y410
 * Y416
@@ -110,7 +111,6 @@ The following video formats may be supported for 2D texturing.  (_We need to res
 * P010
 * P010
 * P016
-* YUY2
 * Y210
 * Y216
 * NV11
