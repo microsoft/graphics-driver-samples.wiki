@@ -52,28 +52,12 @@ Mip-mapping will be supported for all texture formats.  (_Can we?)
 
 ### Texturing Formats
 
-The following surface formats will be supported for 2D texturing
+The following surface formats will be supported for 2D, 3D and cube texturing.
 
-* D24_UNORM_S8_UINT
-* R8G8_UNORM
-* R8G8_SNORM
-* D16_UNORM
-
-The following surface formats will be supported for 2D, 3D and cube texturing
-
-* R32G32B32A32_FLOAT
-* R16G16B16A16_FLOAT
-* R16G16B16A16_UNORM
-* R32G32_FLOAT
-* R8G8B8A8_UNORM
-* R8G8B8A8_UNORM_SRGB
-* R8G8B8A8_SNORM
-* R16G16_FLOAT
-* R16G16_UNORM
-* R16G16_SNORM
-* R32_FLOAT
-* R16_UNORM
-* R8_UNORM
+* R16G16B16A16_FLOAT (_RGBA64 Table 18 Num 15_)
+* R8G8B8A8_UNORM (_RGBA8888 Table 18 Num 0_)
+* R16_UNORM (_S16F Table 18 Num 9_)
+* R8_UNORM (_S8 Table 18 Num 10_)
 * A8_UNORM
 * B5G6R5_UNORM
 * B5G6R5A1_UNORM
@@ -82,6 +66,27 @@ The following surface formats will be supported for 2D, 3D and cube texturing
 * B8G8R8X8_UNORM
 * B8G8R8X8_UNORM_SRGB
 * B4G4R4A4_UNORM
+
+The following surface formats may be supported but will require conversion to use.
+* R8G8B8A8_UNORM_SRGB
+* R8G8B8A8_SNORM
+
+The following surface formats will not be supported.
+
+* R32G32B32A32_FLOAT
+* R16G16B16A16_UNORM
+* R32G32_FLOAT
+* R16G16_FLOAT
+* R16G16_UNORM
+* R16G16_SNORM
+* R32_FLOAT
+
+The following surface formats will be supported for 2D texturing
+
+* D24_UNORM_S8_UINT
+* R8G8_UNORM
+* R8G8_SNORM
+* D16_UNORM
 
 The following compressed texture formats will be supported for 2D and cube texturing.
 
@@ -132,30 +137,35 @@ We will not initially support occlusion queries.  In theory, we should be able t
 
 ### Render Target Formats
 
-The initial release will only support the following blend-able render targets.
+The initial RO release will only support the following blend-able render targets.
 
 * R8G8B8A8_UNORM
 
-Subsequent releases will support the following blend-able render target formats.  _Can we eventually support all these formats?_
+The R1 release will add support for the following blend-ale render targets.
 
+* B5G6R5_UNORM
 * R16G16B16A16_FLOAT
-* R8G8B8A8_UNORM_SRGB (_is it reasonable to support blend-able SRGB?_)
-* R8G8_UNORM
+
+Subsequent releases may support the following blend-able render target formats.  These formats are not supported natively by the hardware and will require shader support.  Additional research will be needed to determine if they can be supported.
+
+* R8G8_UNORM (_this would require that we pack/unpack data in shader with no mulit-sample support_)
+* B8G8R8A8_UNORM (_should be able to swizzle data appropriately in shader_)
+* B8G8R8X8_UNORM (_should be able to swizzle data appropriately in shader_)
+* R8G8B8A8_UNORM_SRGB (_research will be required into how reasonable it would be to apply SRGB curve in shader_)
+* B8G8R8A8_UNORM_SRGB (_research will be required into how reasonable it would be to apply SRGB curve in shader_)
+* B8G8R8X8_UNORM_SRGB (_research will be required into how reasonable it would be to apply SRGB curve in shader_)
+
+The following blend-able render target formats cannot be supported.
 * R8_UNORM
 * A8_UNORM
-* B5G6R5_UNORM
-* B8G8R8A8_UNORM
-* B8G8R8A8_UNORM_SRGB
-* B8G8R8X8_UNORM
-* B8G8R8X8_UNORM_SRGB
 
-Subsequent releases will support the following non-blend-able render target formats.  _Can we eventually support all these formats?_
+The following non-blend-able render target formats cannot be supported.
 
-* R32G32B32A32_FLOAT
-* R32G32_FLOAT
 * R16G16_FLOAT
 * R16G16_UNORM
 * R32_FLOAT
+* R32G32_FLOAT
+* R32G32B32A32_FLOAT
 
 ### Depth Stencil Targets
 
