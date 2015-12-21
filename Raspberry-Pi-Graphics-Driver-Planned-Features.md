@@ -120,13 +120,12 @@ The following video formats will not be supported.
 * A8P8
 
 ### Texturing Limits
-The following limits are defined as part of FL 9.3.  Research is needed to determine whether these limits can be supported.  In some cases we may be able to raise limits.
 
-* Max Texture Dimension: 4096
-* Max Cubemap Dimension: 4096
-* Max Volume Extent: 256
-* Max Texture Repeat: 8192
-* Max Anisotropy: 16
+* Max Texture Dimension: 2048 (_does not meet FL 9.3 limit of 4096_)
+* Max Cubemap Dimension: 2048 (_does not meet FL 9.3 limit of 4096_)
+* Max Volume Extent: ? (_need to determine limit of hardware; FL9.3 limit is 256_)
+* Max Texture Repeat: ? (_need to determine limit of hardware; FL9.3 limit is 8192_)
+* Max Anisotropy: ? (_need to determine limit of hardware; FL9.3 limit is 16_)
 * Nonpowers-of-2 conditionally: yes
 
 ## Rendering
