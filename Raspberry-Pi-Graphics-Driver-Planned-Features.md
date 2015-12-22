@@ -20,6 +20,9 @@ Significant research is needed into what we can reasonably accomplish with the V
 The following formats are supported as vertex buffers.
 
 * R32G32B32A32_FLOAT
+
+The following formats are not supported as vertex buffers.  We may support some of these formats but they will require conversion into R32G32B32A32_FLOAT.
+
 * R32G32B32_FLOAT
 * R16G16B16A16_FLOAT
 * R16G16B16A16_SNORM
@@ -36,8 +39,12 @@ The following formats are supported as vertex buffers.
 
 The following formats are supported as index buffers.
 
-* R32_UINT
 * R16_UINT
+
+The following formats are not supported as index buffers.
+
+* R32_UINT (_hardware limitation of only 8bit and 16bit index buffers_)
+
 
 ## Texturing
 
