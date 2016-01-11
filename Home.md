@@ -6,3 +6,42 @@ Installing Render Only Sample driver in a VM
 
 Installing Render Only Sample driver on a Raspberry Pi 2
 
+### Viewing trace logs from the kernel mode driver (roskmd)
+
+During development and debugging it is often useful to view log output from a software component. The kernel mode driver is instrumented with WPP logging and has the WPP in-flight recorder enabled. The in-flight recorder saves up to one page of the most recent tracing calls, which can be dumped from the debugger with the following command:
+
+    !rcdrkd.rcdrlogdump roskmd
+
+You should see output similar to the following:
+
+    Trying to extract TMF information from - C:\debuggers\sym\roskmd.pdb\50607DB595DB494D985FEF3D0B1B6AA61\roskmd.pdb
+    --- start of log ---
+    1: RosKmdGlobal::DriverEntry -  [RosKmdGlobal.cpp @ 84] INFO :(pDriverObject=8AA97A10, pRegistryPath=8AACB000)
+    ---- end of log ----
+
+Note that the debugger must have access to the symbols to format the log output.
+Trace messages can also be sent to the kernel debugger in real time with the following command:
+
+    tracelog -start ros -rt -kd -guid #B5B486C1-F57B-4993-8ED7-E3C2F5E4E65A -flags 0xffff -level 5
+
+To stop sending traces, run the following command
+
+    tracelog -stop ros
+
+More information about WPP and ETW is available on [MSDN](https://msdn.microsoft.com/en-us/library/windows/hardware/ff556204(v=vs.85).aspx).
+
+#### Trace Macros
+
+The following table describes the purpose of each trace macro and on which build flavors (debug/release) it is enabled.
+
+| Macro Name             | Description                                                                          | Enabled in Debug Builds | Enabled in Release Builds |
+|------------------------|--------------------------------------------------------------------------------------|-------------------------|---------------------------|
+| ROS_LOG_CRITICAL_ERROR | Will cause bugcheck in release build.                                                | Yes                     | Yes                       |
+| ROS_LOG_ASSERTION      | Will cause debug break if debugger is attached.                                      | Yes                     | No                        |
+| ROS_LOG_ERROR          | Use to log all errors, e.g. before returning failure NTSTATUS.                       | Yes                     | Yes                       |
+| ROS_LOG_LOW_MEMORY     | Use before returning STATUS_NO_MEMORY and STATUS_INSUFFICIENT_RESOURCES              | Yes                     | Yes                       |
+| ROS_LOG_WARNING        | Use to log things that are less severe than errors but more severe than information. | Yes                     | Yes                       |
+| ROS_LOG_INFORMATION    | Use to log interesting events.                                                       | Yes                     | Yes                       |
+| ROS_LOG_TRACE          | Use to log debugging information.                                                    | Yes                     | No                        |
+| ROS_CRITICAL_ASSERT    | Will cause a bugcheck if the assertion expression evaluates to false.                | Yes                     | Yes                       |
+| ROS_ASSERT             | Will cause bugcheck if assertion expression evaluates to false.                      | Yes                     | No                        |
