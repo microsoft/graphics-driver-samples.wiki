@@ -73,3 +73,26 @@ The following table describes the purpose of each trace macro and on which build
 | ROS_LOG_TRACE          | Use to log debugging information.                                                    | Yes                     | No                        |
 | ROS_CRITICAL_ASSERT    | Will cause a bugcheck if the assertion expression evaluates to false.                | Yes                     | Yes                       |
 | ROS_ASSERT             | Will cause bugcheck if assertion expression evaluates to false.                      | Yes                     | No                        |
+
+
+### Debugging Tips
+
+**Breaking in at driver entry**
+
+You can break in to the driver at the earliest possible point (DriverEntry) by using one of these techniques.
+
+Hit `Ctrl+Alt+K` in windbg anytime before boot. This will break at kernel load. Run
+
+    sxe ld:roskmd.sys
+
+This will cause the debugger to break in when the roskmd.sys module is loaded, but before any code is run. You can now load symbols and set a breakpoint on DriverEntry:
+
+    bp roskmd!DriverEntry
+
+Assuming your symbol path is set up correctly, a breakpoint should be set.
+   
+You could also skip the 'sxe' step above by running the following command any time. This command does not require symbols to be loaded.
+
+    bu roskmd!DriverEntry
+  
+This sets a deferred breakpoint, which won't try to resolve the symbol to an address until the image is loaded.
