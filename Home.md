@@ -96,3 +96,7 @@ You could also skip the 'sxe' step above by running the following command any ti
     bu roskmd!DriverEntry
   
 This sets a deferred breakpoint, which won't try to resolve the symbol to an address until the image is loaded.
+
+**Tell roskmd not to load**
+
+    ed roskmd!s_bDoNotInstall 1
