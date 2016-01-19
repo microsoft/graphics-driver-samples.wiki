@@ -99,4 +99,4 @@ This sets a deferred breakpoint, which won't try to resolve the symbol to an add
 
 **Tell roskmd not to load**
 
-    ed roskmd!s_bDoNotInstall 1
+    ed roskmd!RosKmdGlobal::s_bDoNotInstall 1
