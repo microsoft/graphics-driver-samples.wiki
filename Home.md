@@ -100,3 +100,9 @@ This sets a deferred breakpoint, which won't try to resolve the symbol to an add
 **Tell roskmd not to load**
 
     ed roskmd!RosKmdGlobal::s_bDoNotInstall 1
+
+**Skip loading of SiHost**
+
+    reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v ShellInfrastructure /t REG_SZ /d cmd.exe
+    reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v Headless /t REG_DWORD  /d 1
+    
