@@ -6,7 +6,7 @@ Functionality can be broken down into three primary areas which are covered belo
 
 # Graphics 
 
-The driver will be a full DX11 graphic drivers that supports a subset of feature level 9.3 functionality.
+The driver will be a full DX11 graphic driver that supports a subset of feature level 9.3 functionality.
 
 ## Shader Model
 
