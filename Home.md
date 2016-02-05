@@ -8,7 +8,7 @@ Installing Render Only Sample driver on a Raspberry Pi 2
 
 ### Building on the command line
 
-The project can be built either in Visual Studio or on the command line. To build on the command line,
+The project can be built either in Visual Studio or on the command line. See the [Building Driver](https://github.com/Microsoft/graphics-driver-samples/wiki/Building-Driver) page for prerequisites. To build on the command line,
 
 1. Launch *Developer Command Prompt for VS2015* from the Start Menu
 2. Change directories to the render-only-sample folder
