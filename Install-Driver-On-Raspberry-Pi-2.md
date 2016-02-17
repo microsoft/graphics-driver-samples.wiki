@@ -9,18 +9,44 @@ In order for the driver to work correctly, you must use the "Insider Preview" fo
 
 ***
 
-Installation of Ros driver  
-1. bcdedit.exe /set testsigning on  
-2. shutdown.exe /r /t 0  
-3. reg.exe add HKLM\SOFTWARE\Microsoft\XAML /v ForceWARP /t REG_DWORD /d 1  
-4. reg.exe add HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Scheduler /v EnablePreemption /t REG_DWORD /d 0  
-5. reg.exe add HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers /v TdrDebugMode /t REG_DWORD /d 1  
-6. Copy the driver package (ros.inf, RosKmd.sys, RosUmd.dll) over to the Pi. You can do this over the network by accessing the Pi shared folder "\\\\[device_name/IP_address]\c$"  
-7. devcon.exe dp_add ros.inf  
-8. devcon.exe update ros.inf ACPI\BCM2850  
-7. shutdown.exe /r /t 0  
+### Installation of ROS driver in Full Driver Mode
 
-***
+1. Checkout and build the driver
+  1. Launch `Developer Command Prompt for VS2015` from the start menu and cd to `render-only-sample`
+  1. `msbuild ros.sln /t:rosdriver /p:Configuration=Debug /p:Platform=ARM`
+1. Build the samples
+  1. cd to render-only-sample\demos
+  1. `msbuild demos.sln /p:Configuration=Debug /p:Platform=ARM`
+1. Copy `roskmd.dll`, `rosumd.dll`, and `ros.inf` from `render-only-sample\ARM\Debug` to `c:\data` on device
+1. Copy `DolphinUniversal_1.0.0.0_ARM_Debug.appx` and `DolphinUniversal_1.0.0.0_ARM_Debug.cer` from `render-only-sample\demos\AppPackages\DolphinUniversal\DolphinUniversal_<version>\` to `c:\data` on device
+1. Copy `Microsoft.VCLibs.ARM.Debug.14.00.appx` from `render-only-sample\demos\AppPackages\DolphinUniversal\DolphinUniversal_<version>\Dependencies\ARM\` to c:\data on device
+1. Copy `render-only-sample\scripts\kernel.img` to `c:\efiesp` on device
+1. SSH into device and run
 
-Running the test  
-Console tests run OK with one caveat, please either use .\rostest.exe or full path.
+        cd \data
+        reg.exe add HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Scheduler /v EnablePreemption /t REG_DWORD /d 0
+        reg.exe add HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers /v TdrDebugMode /t REG_DWORD /d 1
+        reg add HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\MemoryManager /v DirectFlipMemoryRequirement  /t REG_DWORD /d 0
+        Devcon dp_add ros.inf
+        CertMgr.exe /add DolphinUniversal_1.0.0.0_ARM_Debug.cer /r localMachine /s root
+        mindeployappx /Add /PackagePath:DolphinUniversal_1.0.0.0_ARM_Debug.appx /DependencyPackagePaths:Microsoft.VCLibs.ARM.Debug.14.00.appx
+        iotstartup add headed 08cf3077-2a0c-4939-adab-9a8ef519b297_5nhc2nv1kqb5j!App
+
+    By default, the driver is configured as a full display driver. To configure it in render-only mode, run the following commands
+
+        reg add HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\RenderOnlySample /v RenderOnly /t REG_DWORD /d 1
+        reg add HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\GraphicsDrivers /v DisableAutoAcpiPostDeivce /t REG_DWORD /d 1
+        reg add HKLM\SOFTWARE\Microsoft\XAML /v ForceWARP /t REG_DWORD /d 1
+
+Reboot the machine: `shutdown /r /t 0`
+
+Tip: You can copy files from your PC to your Pi over the network using SMB.
+
+    net use \\[device_name/IP_address] /user:[device_name/IP_address]\Administrator
+    password: p@ssw0rd
+    explorer \\[device_name/IP_address]\c$\data
+
+For example,
+
+    net use \\192.168.1.100 /user:\\192.168.1.100\Administrator
+    explorer \\192.168.1.100\c$\data
