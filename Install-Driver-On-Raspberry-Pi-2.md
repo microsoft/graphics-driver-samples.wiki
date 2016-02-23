@@ -59,3 +59,14 @@ If a failure in the driver is preventing the system from booting fully, you can 
         ed roskmd!RosKmdGlobal::s_bDoNotInstall 1
         g
 
+### How to uninstall
+
+Follow the instructions above to prevent roskmd from loading, then run
+
+    devcon dp_delete oemN.inf
+
+where oemN.inf is the name that Windows assigned the driver when you installed it. If ROS is the only driver you installed, it will be called `oem0.inf`. To see a list of all 3rd party driver packages on the system, run
+
+    devcon dp_enum
+
+
