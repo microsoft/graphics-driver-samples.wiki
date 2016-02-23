@@ -11,12 +11,7 @@ In order for the driver to work correctly, you must use the "Insider Preview" fo
 
 ### Installation of ROS driver in Full Driver Mode
 
-1. Checkout and build the driver
-  1. Launch `Developer Command Prompt for VS2015` from the start menu and cd to `render-only-sample`
-  1. `msbuild ros.sln /t:rosdriver /p:Configuration=Debug /p:Platform=ARM`
-1. Build the samples
-  1. cd to render-only-sample\demos
-  1. `msbuild demos.sln /p:Configuration=Debug /p:Platform=ARM`
+1. [Build](https://github.com/Microsoft/graphics-driver-samples/wiki/Building-Driver) the driver and demos
 1. Copy `roskmd.dll`, `rosumd.dll`, and `ros.inf` from `render-only-sample\ARM\Debug` to `c:\data` on device
 1. Copy `DolphinUniversal_1.0.0.0_ARM_Debug.appx` and `DolphinUniversal_1.0.0.0_ARM_Debug.cer` from `render-only-sample\demos\AppPackages\DolphinUniversal\DolphinUniversal_<version>\` to `c:\data` on device
 1. Copy `Microsoft.VCLibs.ARM.Debug.14.00.appx` from `render-only-sample\demos\AppPackages\DolphinUniversal\DolphinUniversal_<version>\Dependencies\ARM\` to c:\data on device
@@ -50,3 +45,17 @@ For example,
 
     net use \\192.168.1.100 /user:\\192.168.1.100\Administrator
     explorer \\192.168.1.100\c$\data
+
+### How to work around a non-booting system
+
+If a failure in the driver is preventing the system from booting fully, you can use the following debugger commands to prevent the driver from loading. The system will then fall back to WARP and boot fully.
+
+1. Set a breakpoint on load of roskmd.sys
+
+        sxe ld:roskmd.sys
+
+2. When the debugger breaks in at load of roskmd.sys, set the flag that tells roskmd to fail `DriverEntry()`, and continue:
+
+        ed roskmd!RosKmdGlobal::s_bDoNotInstall 1
+        g
+
