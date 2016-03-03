@@ -5,7 +5,7 @@ General information for Pi: (URLs are case-sensitive)
 
 ***
 
-In order for the driver to work correctly, you must use the "Insider Preview" for Raspberry Pi 2.
+The instructions below apply to build 10586.
 
 ***
 
@@ -15,10 +15,12 @@ In order for the driver to work correctly, you must use the "Insider Preview" fo
 1. Copy `roskmd.dll`, `rosumd.dll`, and `ros.inf` from `render-only-sample\ARM\Debug` to `c:\data` on device
 1. Copy `DolphinUniversal_1.0.0.0_ARM_Debug.appx` and `DolphinUniversal_1.0.0.0_ARM_Debug.cer` from `render-only-sample\demos\AppPackages\DolphinUniversal\DolphinUniversal_<version>\` to `c:\data` on device
 1. Copy `Microsoft.VCLibs.ARM.Debug.14.00.appx` from `render-only-sample\demos\AppPackages\DolphinUniversal\DolphinUniversal_<version>\Dependencies\ARM\` to c:\data on device
-1. Copy `render-only-sample\scripts\kernel.img` to `c:\efiesp` on device
+1. Unzip `render-only-sample\scripts\Firmware.zip` to `c:\efiesp` on the device, replacing the existing files.
+1. Copy `render-only-sample\scripts\iotshellext.dll` to `c:\data` on the device.
 1. SSH into device and run
 
         cd \data
+        sfpcopy iotshellext.dll c:\windows\system32\iotshellext.dll
         reg.exe add HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Scheduler /v EnablePreemption /t REG_DWORD /d 0
         reg.exe add HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers /v TdrDebugMode /t REG_DWORD /d 1
         reg add HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\MemoryManager /v DirectFlipMemoryRequirement  /t REG_DWORD /d 0
