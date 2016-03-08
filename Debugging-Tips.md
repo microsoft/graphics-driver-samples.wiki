@@ -79,3 +79,16 @@ This sets a deferred breakpoint, which won't try to resolve the symbol to an add
     reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\RenderOnlySample" /v RenderOnly /t REG_DWORD /d 1
     reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" /v DisableAutoAcpiPostDeivce /t REG_DWORD /d 1
     reg add HKLM\SOFTWARE\Microsoft\XAML /v ForceWARP /t REG_DWORD /d 1
+
+**Determining if DirectFlip is active**
+
+DirectFlip is a feature that allows full-screen applications to bypass the normal DWM composition process and flip application back buffers directly to the screen. During composition a rendering pass is performed that copies the entire frame buffer, so avoiding composition is necessary to achieve decent framerates. When DirectFlip is active, you should not see any calls to `dxkgnl!DxgkPresent` from the DWM, and `roskmd!RosKmContext::Present` should not get called. To determine if Present calls are coming from the app or from the DWM, set a breakpoint on `dxkgnl!DxgkPresent`,
+
+    bp dxgkrnl!DxgkPresent
+
+When it gets hit, print out the current process:
+
+    !process -1 0
+
+If the process is dwm.exe, DirectFlip is not being used. If the process is always the app, DirectFlip is being used.
+
