@@ -92,3 +92,12 @@ When it gets hit, print out the current process:
 
 If the process is dwm.exe, DirectFlip is not being used. If the process is always the app, DirectFlip is being used.
 
+**Stop the kernel debugger from breaking on debugbreaks**
+
+If there are too many debugbreaks getting hit it can make it impossible to make forward progress. To prevent the debugger from breaking in when debugbreaks are hit, run
+
+    sxd bpe
+
+To reenable debug breaks,
+
+    sxe bpe
