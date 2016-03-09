@@ -12,7 +12,7 @@ The instructions below apply to build 10586.
 ### Installation of ROS driver in Full Driver Mode
 
 1. [Build](https://github.com/Microsoft/graphics-driver-samples/wiki/Building-Driver) the driver and demos
-1. Copy `roskmd.dll`, `rosumd.dll`, and `ros.inf` from `render-only-sample\ARM\Debug` to `c:\data` on device
+1. Copy `roskmd.sys`, `rosumd.dll`, and `ros.inf` from `render-only-sample\ARM\Debug` to `c:\data` on device
 1. Copy `DolphinUniversal_1.0.0.0_ARM_Debug.appx` and `DolphinUniversal_1.0.0.0_ARM_Debug.cer` from `render-only-sample\demos\AppPackages\DolphinUniversal\DolphinUniversal_<version>\` to `c:\data` on device
 1. Copy `Microsoft.VCLibs.ARM.Debug.14.00.appx` from `render-only-sample\demos\AppPackages\DolphinUniversal\DolphinUniversal_<version>\Dependencies\ARM\` to c:\data on device
 1. Unzip `render-only-sample\scripts\Firmware.zip` to `c:\efiesp` on the device, replacing the existing files.
