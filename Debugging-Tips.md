@@ -122,7 +122,7 @@ Then copy in the new files, for example
     net use \\mycomputer /user:mycomputer\myusername
     copy \\mycomputer\c$\git\graphics-driver-samples\render-only-sample\demos\arm\Debug\CubeTestUwp\* C:\Data\Programs\WindowsApps\83D8282E-44EC-430F-9A46-BB7C9C256D48_1.0.0.0_arm__t8h25trp4pa7y /y
 
-**Breaking into DWM at boot**
+**Breaking in to DWM at boot**
 
 There are other ways to break in at process creation, but in my opinion this is the easiest way to break into DWM at an early stage.
 
