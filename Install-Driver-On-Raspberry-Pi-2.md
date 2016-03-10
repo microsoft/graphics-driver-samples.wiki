@@ -1,13 +1,8 @@
-General information for Pi: (URLs are case-sensitive)  
-1. Build installation: http://ms-iot.github.io/content/en-US/win10/SetupRPI.htm  
-2. Windbg setup: http://ms-iot.github.io/content/en-US/win10/Windbg.htm  
-3. Using Power shell to operate Pi remotely: http://ms-iot.github.io/content/en-US/win10/samples/PowerShell.htm  
+General information for Pi:
 
-***
-
-The instructions below apply to build 10586.
-
-***
+1. [Install Windows 10 IoT Core on Raspberry Pi](http://ms-iot.github.io/content/en-US/win10/SetupRPI.htm) 
+2. [Windbg setup (Kernel Debugger)](http://ms-iot.github.io/content/en-US/win10/Windbg.htm)
+3. [Using SSH to operate PI remotely](https://ms-iot.github.io/content/en-US/win10/samples/SSH.htm)
 
 ### Installation of ROS driver in Full Driver Mode
 
@@ -79,5 +74,4 @@ Follow the instructions above to prevent roskmd from loading, then run
 where oemN.inf is the name that Windows assigned the driver when you installed it. If ROS is the only driver you installed, it will be called `oem0.inf`. To see a list of all 3rd party driver packages on the system, run
 
     devcon dp_enum
-
 
