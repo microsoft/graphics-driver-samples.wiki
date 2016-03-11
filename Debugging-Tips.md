@@ -22,10 +22,6 @@ To stop sending traces, run the following command
 
 More information about WPP and ETW is available on [MSDN](https://msdn.microsoft.com/en-us/library/windows/hardware/ff556204(v=vs.85).aspx).
 
-The dxgkrnl logs can be dumped with the following command:
-
-    !dxgkdx.dxglog
-
 #### Trace Macros
 
 The following table describes the purpose of each trace macro and on which build flavors (debug/release) it is enabled.
