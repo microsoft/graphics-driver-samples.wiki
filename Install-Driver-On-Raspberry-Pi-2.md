@@ -19,8 +19,12 @@ General information for Pi:
         reg.exe add HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers /v TdrDebugMode /t REG_DWORD /d 1
         reg add HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\MemoryManager /v DirectFlipMemoryRequirement  /t REG_DWORD /d 0
         Devcon dp_add ros.inf
+
+1. Install DolphinUniversal and set it as the default application. You can do this either through the [Windows Device Portal](https://ms-iot.github.io/content/en-US/win10/tools/DevicePortal.htm) or from the command line:
+
         CertMgr.exe /add DolphinUniversal_1.0.0.0_ARM_Debug.cer /r localMachine /s root
-        mindeployappx /Add /PackagePath:DolphinUniversal_1.0.0.0_ARM_Debug.appx /DependencyPackagePaths:Microsoft.VCLibs.ARM.Debug.14.00.appx
+        mindeployappx /Add /PackagePath:Microsoft.VCLibs.ARM.Debug.14.00.appx
+        mindeployappx /Add /PackagePath:DolphinUniversal_1.0.0.0_ARM_Debug.appx
         iotstartup add headed 08cf3077-2a0c-4939-adab-9a8ef519b297_5nhc2nv1kqb5j!App
 
 1. If you are running build 10586 (aka. TH2), run
