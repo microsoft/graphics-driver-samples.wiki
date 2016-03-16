@@ -11,7 +11,7 @@ General information for Pi:
 1. Copy `roskmd.sys`, `rosumd.dll`, and `ros.inf` from `render-only-sample\ARM\Debug` to `c:\data` on device
 1. Copy `DolphinUniversal_1.0.0.0_ARM_Debug.appx` and `DolphinUniversal_1.0.0.0_ARM_Debug.cer` from `render-only-sample\demos\AppPackages\DolphinUniversal\DolphinUniversal_<version>\` to `c:\data` on device
 1. Copy `Microsoft.VCLibs.ARM.Debug.14.00.appx` from `render-only-sample\demos\AppPackages\DolphinUniversal\DolphinUniversal_<version>\Dependencies\ARM\` to c:\data on device
-1. Unzip `render-only-sample\scripts\Firmware.zip` to `c:\efiesp` on the device, replacing the existing files.
+1. If your build number is less than 14288, unzip `render-only-sample\scripts\Firmware.zip` to `c:\efiesp` on the device, replacing the existing files.
 1. Copy `iotshell.exe` and `iotshellext.dll` from `render-only-sample\scripts` to `c:\data` on the device.
 1. SSH into device and run
 
