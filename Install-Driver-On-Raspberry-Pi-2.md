@@ -16,9 +16,6 @@ General information for Pi:
 1. SSH into device and run
 
         cd \data
-        reg.exe add HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\Scheduler /v EnablePreemption /t REG_DWORD /d 0
-        reg.exe add HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers /v TdrDebugMode /t REG_DWORD /d 1
-        reg add HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers\MemoryManager /v DirectFlipMemoryRequirement  /t REG_DWORD /d 0
         Devcon dp_add ros.inf
 
 1. Install DolphinUniversal and set it as the default application. You can do this either through the [Windows Device Portal](https://ms-iot.github.io/content/en-US/win10/tools/DevicePortal.htm) or from the command line:
