@@ -3,6 +3,7 @@ General information for Pi:
 1. [Install Windows 10 IoT Core on Raspberry Pi](http://ms-iot.github.io/content/en-US/win10/SetupRPI.htm) 
 2. [Windbg setup (Kernel Debugger)](http://ms-iot.github.io/content/en-US/win10/Windbg.htm)
 3. [Using SSH to operate PI remotely](https://ms-iot.github.io/content/en-US/win10/samples/SSH.htm)
+4. [Using Windows file sharing to transfer files to and from your device](https://ms-iot.github.io/content/en-US/win10/samples/SMB.htm)
 
 ### Installation of ROS driver in Full Driver Mode
 
@@ -37,16 +38,7 @@ General information for Pi:
 
 Reboot the machine: `shutdown /r /t 0`
 
-Tip: You can copy files from your PC to your Pi over the network using SMB.
-
-    net use \\[device_name/IP_address] /user:[device_name/IP_address]\Administrator
-    password: p@ssw0rd
-    explorer \\[device_name/IP_address]\c$\data
-
-For example,
-
-    net use \\192.168.1.100 /user:\\192.168.1.100\Administrator
-    explorer \\192.168.1.100\c$\data
+After the initial driver installation, follow the procedure [here](https://github.com/Microsoft/graphics-driver-samples/wiki/Building-Driver) to update the driver during development.
 
 ### Render Only Mode
 
