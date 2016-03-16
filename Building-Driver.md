@@ -32,3 +32,33 @@ To do a clean, build the 'clean' target:
 
     msbuild ros.sln /t:clean /p:Configuration=Debug /p:Platform=ARM
 
+
+### Updating the driver during development
+
+After installing the driver following the instructions at [Building Render Only Sample for Raspberry Pi 2](https://github.com/Microsoft/graphics-driver-samples/wiki/Install-Driver-On-Raspberry-Pi-2), you will need to update `roskmd.sys` and `rosumd.dll` whenever you make a code change.
+
+In Windbg, set up a kdfiles association for `roskmd.sys`:
+
+    .kdfiles -m \Systemroot\System32\drivers\roskmd.sys <local path to roskmd.sys>
+
+For example,
+
+    .kdfiles -m \Systemroot\System32\drivers\roskmd.sys d:\workspace\graphics-driver-samples\render-only-sample\ARM\Debug\roskmd.sys
+
+Whenever the system tries to load `roskmd.sys`, it will pull the file from your development machine.
+
+`rosumd.dll` must be updated manually using `sfpcopy`. To update `rosumd.dll`, first copy `rosumd.dll` from your development machine to `c:\data` on your pi using [SMB](https://ms-iot.github.io/content/en-US/win10/samples/SMB.htm), then SSH into your Pi and `sfpcopy` the new file over the old one:
+
+    cd \data
+    sfpcopy rosumd.dll c:\windows\system32\rosumd.dll
+
+In summary, use the following procedure during development:
+
+1. Create a .kdfiles association for `roskmd.sys` when you initially install the driver. This association will persist for the lifetime of your windbg process.
+1. Make code changes and rebuild the driver
+1. Sfpcopy the new version of `rosumd.dll`
+1. Reboot
+
+
+
+
