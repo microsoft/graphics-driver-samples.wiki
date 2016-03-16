@@ -38,7 +38,7 @@ General information for Pi:
 
 Reboot the machine: `shutdown /r /t 0`
 
-After the initial driver installation, follow the procedure [here](https://github.com/Microsoft/graphics-driver-samples/wiki/Building-Driver) to update the driver during development.
+After the initial driver installation, follow the procedure [here](https://github.com/Microsoft/graphics-driver-samples/wiki/Building-Driver#updating-the-driver-during-development) to update the driver during development.
 
 ### Render Only Mode
 
