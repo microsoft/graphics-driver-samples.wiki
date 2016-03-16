@@ -47,7 +47,7 @@ For example,
 
 Whenever the system tries to load `roskmd.sys`, it will pull the file from your development machine.
 
-`rosumd.dll` must be updated manually using `sfpcopy`. To update `rosumd.dll`, first copy `rosumd.dll` from your development machine to `c:\data` on your pi using [SMB](https://ms-iot.github.io/content/en-US/win10/samples/SMB.htm), then SSH into your Pi and `sfpcopy` the new file over the old one:
+`rosumd.dll` must be updated manually using `sfpcopy`. To update `rosumd.dll`, first copy `rosumd.dll` from your development machine to `c:\data` on your Pi using [SMB](https://ms-iot.github.io/content/en-US/win10/samples/SMB.htm), then SSH into your Pi and `sfpcopy` the new file over the old one:
 
     cd \data
     sfpcopy rosumd.dll c:\windows\system32\rosumd.dll
