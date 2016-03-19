@@ -22,6 +22,24 @@ To stop sending traces, run the following command
 
 More information about WPP and ETW is available on [MSDN](https://msdn.microsoft.com/en-us/library/windows/hardware/ff556204(v=vs.85).aspx).
 
+### Viewing trace logs from the usermode driver
+
+The usermode driver is also instrumented with WPP tracing, and there are a variety of ways in which traces can be viewed.
+
+#### Sending usermode driver trace output to the kernel debugger
+
+To send trace output from the usermode driver to the kernel debugger in real time, run the following command and reboot:
+
+    tracelog -addautologger rosumd -sessionguid #D124564D-F51F-402D-A86E-7E2247D30AF3 -guid #D124564D-F51F-402D-A86E-7E2247D30AF3 -rt -kd -flags 0xffffff -level 5
+
+After the reboot you should see output in the kernel debugger similar to the following:
+
+    [1]0764.0760::03/19/2016-13:35:18.658 [rosumd] [RosUmd.cpp @ 30] TRACE :RosUmd was loaded. (hmod = 0x754C0000)
+
+To stop the trace logging session, run
+
+    tracelog -stop rosumd
+
 #### Trace Macros
 
 The following table describes the purpose of each trace macro and on which build flavors (debug/release) it is enabled.
