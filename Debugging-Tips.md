@@ -40,6 +40,33 @@ To stop the trace logging session, run
 
     tracelog -stop rosumd
 
+#### Sending trace output to a log file for viewing on your PC
+
+You can use `tracelog.exe` to capture traces to an ETL file in a way that impacts performance minimally, then decode and view the log on your PC.
+
+Run the following command to start capturing traces immediately:
+
+    tracelog -start rosumd -guid #D124564D-F51F-402D-A86E-7E2247D30AF3 -flags 0xffffff -level 5 -f c:\data\rosumd.etl
+
+You could also use the `-addautologger` option shown above if you want to start capturing traces from boot. Use the `-level` parameter to control verbosity. Use a level of 4 to include only errors, warnings, and information. The highest verbosity level is 5 which will include debugging messages.
+
+To stop capture messages, run
+
+    tracelog -stop rosumd
+
+Copy `rosumd.etl` to your desktop and run the following command. `rosumd.pdb` must be present in the same directory as `rosumd.dll`.
+
+    "C:\Program Files (x86)\Windows Kits\10\bin\x64\tracefmt.exe" rosumd.etl -i path\to\rosumd.dll
+
+For example,
+
+     set path=C:\Program Files (x86)\Windows Kits\10\bin\x64;%path%
+     tracefmt rosumd.etl -i D:\workspace\graphics-driver-samples\render-only-sample\arm\debug\rosumd.dll
+
+The output will be decoded into a file named `FmtFile.txt` in the directory where the command was run. You can also print output to the console by passing the `-displayonly` option:
+
+     tracefmt rosumd.etl -i D:\workspace\graphics-driver-samples\render-only-sample\arm\debug\rosumd.dll -displayonly
+
 #### Trace Macros
 
 The following table describes the purpose of each trace macro and on which build flavors (debug/release) it is enabled.
