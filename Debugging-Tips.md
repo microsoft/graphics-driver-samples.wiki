@@ -185,3 +185,9 @@ When this breakpoint gets hit, check the current process to see if it's DWM. DWM
         DirBase: 02164000  ObjectTable: 95537a00  HandleCount: 142.
         Image: dwm.exe
     2: kd> .reload /user
+
+If you need to break into DWM even earlier, you can set a breakpoint on `dxgkrnl!DxgkEnumAdapters2`
+
+    bp dxgkrnl!DxgkEnumAdapters2
+
+However, `d3d11.dll` and `rosumd.dll` will not be loaded at this point.
