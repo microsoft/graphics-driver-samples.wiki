@@ -108,7 +108,7 @@ This sets a deferred breakpoint, which won't try to resolve the symbol to an add
 
 **Tell roskmd not to load**
 
-    ed roskmd!RosKmdGlobal::s_bDoNotInstall 1
+    eb roskmd!RosKmdGlobal::s_bDoNotInstall 1
 
 **Skip loading of SiHost**
 
