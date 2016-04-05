@@ -1,4 +1,4 @@
-This page outlines the planned features for the raspberry pi 2 graphics driver.
+This page outlines the planned features for the raspberry pi 2 sample graphics driver.
 
 There will be multiple planned releases of the driver.  The initial release will be release R0.  Release one will be release R1 and so on.  When planned features are expected to come in later releases, they will be documented.
 
@@ -6,7 +6,7 @@ Functionality can be broken down into three primary areas which are covered belo
 
 # Graphics 
 
-The driver will be a full DX11 graphic driver that supports a subset of feature level 9.3 functionality.
+The driver will be a DX11 graphic driver that supports a subset of feature level 9.3 functionality.  Any use of the driver must take into account the limitations of this driver.
 
 ## Shader Model
 
