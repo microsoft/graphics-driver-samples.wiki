@@ -1,4 +1,5 @@
-# Windows Graphics Driver Samples Wiki
+Welcome to the Graphics Driver Samples Wiki
+
 
 [Building Render Only Sample for Raspberry Pi 2](https://github.com/Microsoft/graphics-driver-samples/wiki/Building-Driver)
 
