@@ -7,3 +7,5 @@ The compute only sample attempts to demonstrate how to write a compute only driv
 # Building
 
 # Installing in a VM
+
+# Testing
