@@ -14,6 +14,8 @@ The driver package consists at at minimum of an INF file, the kernel mode binary
 
 # Kernel Mode Driver
 
+## DriverEntry
+
 The kernel mode driver binary must export the std-c method **DriverEntry** which will be called after the binary has been loaded into the kernel.  The **DriverEntry** method can do any other first time initialization it wishes and must eventually call **DxgkInitialize** providing a pointer to driver initialization data (DRIVER_INITIALIZATION_DATA).  The driver initialization data provides to the OS the DX Graphics Kernel Device Driver Interface (DXGKDDI_INTERFACE_VERSION) version that the driver was compiled with and the set of device driver interface (DDI) methods that the OS can call to communicate with the driver.  The set of DDI that are reported is dependent upon the DXGKDDI_INTERFACE_VERSION that is reported.
 
 # User Mode Driver
