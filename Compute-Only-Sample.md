@@ -165,3 +165,18 @@ To:
                 })
 ```
 # Testing
+1. Windows VM kernel debugging can be enabled by: (use debugger machine's IPv4 address for hostip)  
+```
+bcdedit /debug on
+bcdedit /dbgsettings NET hostip:192.168.1.2 PORT:50010 key:1.1.1.1
+shutdown /r /t 0
+```
+2. Updating the driver during development:  
+For KMD coskmd.sys, set up a kdfiles association in windbg.exe for `coskmd.sys`:  
+    .kdfiles -m \Systemroot\System32\drivers\coskmd.sys d:\workspace\graphics-driver-samples\compute-only-sample\X64\Debug\coskmd.sys  
+On the target machine, go back the directory used for driver installation and rerun `devcon.exe update cos.inf ACPI\COMPUTEONLYSAMPLE`  
+The new version of coskmd.sys is copied over automatically.  
+For UMD cosumd12.dll, simply copy over the new cosumd12.dll into target machine's c:\windows\system32 when no test is running or use VS remote debugging tool.  
+
+3. With shader compiler yet to come, set ENABLE_FOR_COSTEST to 1 for coskmd.sys to simulate shader execution for costest.exe and costest2.exe  
+4. Change g_doNotStop to false in cosumd12.cpp and update cosumd12.dll to observe DDI call sequence in the debugger.  
