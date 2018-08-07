@@ -16,7 +16,7 @@ The compute only sample attempts to demonstrate how to write a compute only driv
 NOTE: Current Windows Insider build is 17723, when newer WDK/SDK is used, costestmc project's "Windows SDK Version" need to be adjusted accordingly.  
 
 # Installing in a VM
-Before installing the Compute Only Sample driver you will need to modify the ACPI information of the VM to report the existence of a compute only device.  Here are the steps you need to follow to modify the ACPI information:  
+Before installing the Compute Only Sample driver you will need to modify the ACPI information of the VM to report the existence of a compute only device.  Here are the steps you need to follow to modify the ACPI information (on Windows VM Generation 1):  
 1. Launch an administrator command prompt within the VM  
 2. Turn on test signing by running:  
 `bcdedit -set testsigning on`  
@@ -112,7 +112,7 @@ To install the driver:
 `reg.exe add HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers /v DisableAutoAcpiPostDeivce /t REG_DWORD /d 1`
 4. Disable D3D12 Breadcrumbs feature:  
 `D3DEnableFeature.exe /disable D3D12AutoBreadcrumbs`
-5. Copy cos.inf, coskmd.sys and cosumd12.dll into a folder  
+5. Copy cos.inf, coskmd.sys, coskmd.cat and cosumd12.dll from compute-only-sample\x64\Debug\cosDriver into a folder  
 3. In the folder with the driver files run:  
 `devcon.exe update cos.inf ACPI\COMPUTEONLYSAMPLE`  
 NOTE: You can find devcon.exe in WDK\Tools\x64  
