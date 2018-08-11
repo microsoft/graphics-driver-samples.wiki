@@ -24,8 +24,10 @@ Before installing the Compute Only Sample driver you will need to modify the ACP
 NOTE:\<WDKDIR\> by default will be 'c:\Program Files (x86)\Windows Kits\10\'
 4. Use asl.exe to get a copy of the DSDT.ASL source (this the ACPI file used to report devices) by running:  
 `asl.exe /tab=DSDT`  
-5. Modify the definition block in the DSDT.ASL bumping up version of the DSDT  
-`DefinitionBlock("DSDT.AM", "DSDT", 0x02, "MSFTVM", "MSFTVM02", 0x00000003)`  
+5. Modify the definition block in the DSDT.ASL bumping up version of the DSDT:
+`DefinitionBlock("DSDT.AM", "DSDT", 0x01, "MSFTVM", "MSFTVM02", 0x00000002)`
+to
+`DefinitionBlock("DSDT.AM", "DSDT", 0x02, "MSFTVM", "MSFTVM02", 0x00000003)`
 6. Modify DSDT.ASL to add the description of the COSD device within the _SB_ scope  
 ```  
     Scope(\_SB_)
