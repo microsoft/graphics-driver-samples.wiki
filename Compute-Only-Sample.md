@@ -99,11 +99,12 @@ to
   0x79, 0x00 indicates end of "Current Resource" _CRS table.  
 ```
   Reference: http://www.baldwin.cx/~phoenix/reference/docs/acpi_impguide.pdf  
-7. Compile the modified DSDT.ASL to generate DSDT.AML by running:  
+7. Please see below about glitch in DSDT.ASL which is present in VM builds (as of build 17723)
+8. Compile the modified DSDT.ASL to generate DSDT.AML by running:  
 `asl.exe DSDT.ASL`  
-8. Load the modified DSDT.AML into the registry for use in next boot by running:  
+9. Load the modified DSDT.AML into the registry for use in next boot by running:  
 `asl /loadtable -v DSDT.AML`  
-9. Reboot the VM  
+10. Reboot the VM  
 
 ***
 
