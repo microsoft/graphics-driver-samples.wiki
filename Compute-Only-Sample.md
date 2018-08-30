@@ -114,10 +114,8 @@ To install the driver:
 `reg.exe add HKLM\SOFTWARE\Microsoft\XAML /v ForceWARP /t REG_DWORD /d 1`  
 3. Force Display Kernel Runtime to not use COS as POST device:  
 `reg.exe add HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers /v DisableAutoAcpiPostDeivce /t REG_DWORD /d 1`
-4. Disable D3D12 Breadcrumbs feature:  
-`D3DEnableFeature.exe /disable D3D12AutoBreadcrumbs`
-5. Copy cos.inf, coskmd.sys, coskmd.cat and cosumd12.dll from compute-only-sample\x64\Debug\cosDriver into a folder  
-3. In the folder with the driver files run:  
+4. Copy cos.inf, coskmd.sys, coskmd.cat and cosumd12.dll from compute-only-sample\x64\Debug\cosDriver into a folder  
+5. In the folder with the driver files run:  
 `devcon.exe update cos.inf ACPI\COMPUTEONLYSAMPLE`  
 NOTE: You can find devcon.exe in WDK\Tools\x64  
 NOTE: When connecting to VM do not use "Enhanced session"  
