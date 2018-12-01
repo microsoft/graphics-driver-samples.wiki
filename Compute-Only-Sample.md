@@ -6,14 +6,14 @@ The compute only sample attempts to demonstrate how to write a compute only driv
 
 # Building
 1. Install Visual Studio 2017
-2. Install Windows 10 WDK from https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewWDK
-3. Install Windows 10 SDK from the same page
+2. Install Windows 10 WDK from https://docs.microsoft.com/en-us/windows-hardware/drivers/download-the-wdk
+3. Install Windows 10 SDK from https://developer.microsoft.com/en-US/windows/downloads/windows-10-sdk
 4. Launch Visual Studio 2017 and open solution at graphics-driver-samples\compute-only-sample\cos.sln
 5. Select Debug or Release
 6. Select X64, X32 or ARM targets
 7. Build solution  
 
-NOTE: Current Windows Insider build is 17723, when newer WDK/SDK is used, costestmc project's "Windows SDK Version" need to be adjusted accordingly.  
+NOTE: Current Windows 10 release is 17763, when newer WDK/SDK is used, costestmc project's "Windows SDK Version" need to be adjusted accordingly.  
 
 # Installing in a VM
 Before installing the Compute Only Sample driver you will need to modify the ACPI information of the VM to report the existence of a compute only device.  Here are the steps you need to follow to modify the ACPI information (on Windows VM Generation 1):  
@@ -109,7 +109,7 @@ to
 ***
 
 To install the driver:  
-1. Use rs5_release 17723 or newer Windows Insider build
+1. Use rs5_release 17763 or newer Windows Insider build
 2. Force the use of WARP by XAML by running:  
 `reg.exe add HKLM\SOFTWARE\Microsoft\XAML /v ForceWARP /t REG_DWORD /d 1`  
 3. Force Display Kernel Runtime to not use COS as POST device:  
