@@ -116,7 +116,7 @@ To install the driver:
 `reg.exe add HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers /v DisableAutoAcpiPostDeivce /t REG_DWORD /d 1`
 4. Copy cos.inf, coskmd.sys, coskmd.cat and cosumd12.dll from compute-only-sample\x64\Debug\cosDriver into a folder  
 5. In the folder with the driver files run:  
-`devcon.exe update cos.inf ACPI\COMPUTEONLYSAMPLE`  
+`devcon.exe install cos.inf ACPI\COMPUTEONLYSAMPLE`  
 NOTE: You can find devcon.exe in WDK\Tools\x64  
 NOTE: When connecting to VM do not use "Enhanced session"  
 
