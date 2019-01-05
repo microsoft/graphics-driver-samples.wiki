@@ -15,6 +15,8 @@ The compute only sample attempts to demonstrate how to write a compute only driv
 
 NOTE: Current Windows 10 release is 17763, when newer WDK/SDK is used, costestmc project's "Windows SDK Version" need to be adjusted accordingly.  
 
+NOTE2: If using a pre-released unsigned WDK, you must disable strong name verification on your machine in order for the Visual Studio driver extension to work.  You can disable strong name verification by running the command "sn -Vr *" from a visual studio developer command prompted that has been elevated to administrator.
+
 # Installing in a VM
 Before installing the Compute Only Sample driver you will need to modify the ACPI information of the VM to report the existence of a compute only device.  Here are the steps you need to follow to modify the ACPI information (on Windows VM Generation 1):  
 1. Launch an administrator command prompt within the VM  
